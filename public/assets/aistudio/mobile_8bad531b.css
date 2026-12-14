@@ -1,0 +1,101 @@
+/* ============================================================
+   assets/css/mobile.css  — PHONE-ONLY layout (screens up to 640px wide)
+   Purpose: show the most features in the least space.
+   Loaded with media="(max-width:640px)" so desktop is never affected.
+   All sizes here use rem / % / clamp so they scale with the A+ / A- font buttons.
+   To make everything tighter/looser change the 4 variables below.
+   ============================================================ */
+:root{
+  --m-pad: .75rem;      /* side padding of sections */
+  --m-gap: .5rem;       /* gap between small items  */
+  --m-card-pad: .75rem; /* inner padding of cards   */
+  --m-btn-py: .35rem;   /* button height (vertical padding) */
+}
+
+/* --- top strips: Bismillah / Durood --- */
+.devotional-strip{ padding:.3rem .5rem !important; }
+.devotional-strip > div{ gap:.25rem !important; }
+.devotional-strip .islamic-card-box{ min-width:0 !important; flex:1 1 100% !important; padding:.15rem .5rem !important; }
+.devotional-strip .islamic-card-box p{ font-size:clamp(.8rem,3.6vw,1rem) !important; line-height:1.5 !important; }
+
+/* --- date cell: ONE cell on phones, Hijri <-> Gregorian swap every 5 s (JS flips data-phase) --- */
+.date-track .date-div{ display:none !important; }
+.date-track[data-phase="h"] #rightTrackGregorian{ display:none !important; }
+.date-track[data-phase="g"] .hijri-cell{ display:none !important; }
+.date-track .hijri-cell, .date-track #rightTrackGregorian{ font-size:.8rem !important; animation:dateFade .5s ease; justify-content:center; width:100%; }
+@keyframes dateFade{ from{opacity:0; transform:translateY(3px);} to{opacity:1; transform:none;} }
+
+/* --- clock + hijri bar --- */
+.circuit-bar-container{ padding:.4rem .5rem !important; }
+.circuit-bar-container .circuit-track{ height:2rem !important; }
+.center-clock-ring{ transform:scale(.7); margin:-.6rem 0 !important; }
+
+/* --- sections: tighter vertical rhythm --- */
+body > section{ padding:var(--m-pad) var(--m-pad) !important; }
+body > section h2{ font-size:clamp(1.05rem,5vw,1.35rem) !important; margin-bottom:.25rem !important; }
+body > section > .text-center{ margin-bottom:.6rem !important; }
+.card-box{ padding:var(--m-card-pad) !important; border-radius:.75rem !important; }
+
+/* --- hero: remove big compass, keep title + tagline + Daily Wisdom --- */
+body > section:first-of-type{ gap:.5rem !important; }
+.animated-hero-logo{ display:none !important; }
+[data-i18n="hero_titlesub"]{ font-size:1.3rem !important; line-height:1.4 !important; }
+[data-i18n="hero_desc"]{ display:none !important; }
+h1.gold-text{ font-size:1.25rem !important; margin-bottom:.25rem !important; }
+[data-i18n="hero_tagline"]{ font-size:.75rem !important; margin-bottom:.25rem !important; }
+
+/* --- prayer times: 3 per row, small tiles --- */
+#prayer-section .grid.grid-cols-2{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.4rem !important; }
+#prayer-section .grid.grid-cols-2 > div{ padding:.35rem !important; border-radius:.5rem !important; }
+#prayer-section .grid.grid-cols-2 > div.col-span-2{ grid-column:span 3 / span 3 !important; }
+#prayer-section .grid.grid-cols-2 p:first-child{ font-size:.65rem !important; margin-bottom:0 !important; }
+#prayer-section .grid.grid-cols-2 p + p{ font-size:.8rem !important; }
+#prayer-section h2{ font-size:1rem !important; }
+#prayer-section .card-box > div:first-child{ margin-bottom:.5rem !important; gap:.4rem !important; }
+
+/* --- audio hub --- */
+#audio-hub .card-box{ padding:.5rem !important; }
+#audio-hub .grid{ gap:.4rem !important; }
+#mediaPlayerEmbed{ aspect-ratio:21/9 !important; }
+
+/* --- Islamic portals: 2 compact tiles per row, no long descriptions --- */
+#modules .grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:var(--m-gap) !important; }
+#modules .card-box{ padding:.6rem !important; }
+#modules .card-box > div:first-child{ margin-bottom:.3rem !important; }
+#modules .card-box > div:first-child > div{ font-size:1.25rem !important; }
+#modules .card-box p{ display:none !important; }
+#modules .card-box h3{ font-size:.8rem !important; line-height:1.25 !important; margin-bottom:.25rem !important; }
+#modules .card-box .madhab-tag{ font-size:.55rem !important; padding:.05rem .3rem !important; }
+#modules .card-box span:not(.madhab-tag){ font-size:.7rem !important; }
+
+/* --- calculators: collapsible cards (tap the title). JS adds .m-collapsed --- */
+#calculators .grid{ gap:var(--m-gap) !important; }
+#calculators .card-box > div:first-child{ margin-bottom:.5rem !important; padding-bottom:.4rem !important; cursor:pointer; position:relative; }
+#calculators .card-box > div:first-child h3{ font-size:.95rem !important; }
+#calculators .card-box > div:first-child > div > div:first-child{ font-size:1.4rem !important; }
+#calculators .card-box > div:first-child::after{ content:"▾"; color:var(--gold); font-size:1rem; margin-inline-start:auto; transition:transform .2s; }
+#calculators .card-box.m-collapsed > div:first-child{ margin-bottom:0 !important; padding-bottom:0 !important; border-bottom:0 !important; }
+#calculators .card-box.m-collapsed > div:first-child::after{ transform:rotate(90deg); }
+#calculators .card-box.m-collapsed > :not(:first-child){ display:none !important; }
+#calculators .card-box > div.bg-\[var\(--navy-soft\)\]{ padding:.5rem !important; }
+#calculators input, #calculators select{ padding:.3rem .4rem !important; }
+#mrHeirGrid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.3rem !important; }
+#mrHeirGrid > *{ padding:.3rem .4rem !important; font-size:.7rem !important; }
+#mrHeirGrid input[type=number]{ width:1.6rem !important; }
+#mrHeirGrid button{ width:1.3rem !important; height:1.3rem !important; }
+
+/* --- all action buttons a bit slimmer --- */
+.card-box button.w-full, .card-box button[onclick]{ padding-top:var(--m-btn-py) !important; padding-bottom:var(--m-btn-py) !important; }
+
+/* --- AI + founder --- */
+#ai-assistant .card-box, #founder-section .card-box{ padding:.75rem !important; }
+#ai-assistant .grid{ gap:.6rem !important; }
+#founder-section .w-28{ width:4rem !important; height:4rem !important; }
+#founder-section .card-box > div{ gap:.6rem !important; }
+footer{ padding:.6rem !important; }
+
+
+/* --- Mirath heir boxes: long names wrap, +/- buttons never get clipped --- */
+#mrHeirGrid > *{ gap:.25rem !important; }
+#mrHeirGrid > * > span, #mrHeirGrid > * > label{ min-width:0; overflow-wrap:anywhere; flex:1 1 auto; }
+#mrHeirGrid > * > div{ flex:0 0 auto; }

@@ -1,0 +1,55 @@
+/* ============================================================
+   assets/css/nav.css — top menu (dropdown tabs + phone panel)
+   Colours come from the :root variables in style.css.
+   ============================================================ */
+[id]{ scroll-margin-top:6rem; }
+
+/* desktop row (shown from 1024px up) */
+#mainNav{ display:none; }
+@media (min-width:1024px){
+  #mainNav{ display:flex; flex-wrap:wrap; justify-content:center; gap:.15rem .35rem; flex-basis:100%; order:10; padding-top:.35rem; border-top:1px solid rgba(255,255,255,.08); }
+  #navToggle{ display:none !important; }
+}
+.nav-top{ display:inline-flex; align-items:center; gap:.3rem; padding:.3rem .42rem; font-size:.78rem; font-weight:600; color:var(--ink-dim); border-radius:.5rem; background:transparent; border:0; cursor:pointer; white-space:nowrap; transition:color .15s, background .15s; }
+.nav-top:hover, .nav-group.open > .nav-top{ color:var(--gold); background:rgba(212,175,55,.08); }
+.nav-gold{ color:var(--gold); font-weight:700; }
+.nav-caret::after{ content:"▾"; font-size:.7rem; opacity:.8; }
+.nav-group{ position:relative; }
+.nav-drop{ display:none; position:absolute; inset-inline-start:0; top:100%; min-width:13rem; padding:.35rem; z-index:60;
+  background:var(--navy-card, #141c30); border:1px solid rgba(212,175,55,.35); border-radius:.75rem; box-shadow:0 12px 30px rgba(0,0,0,.45); }
+.nav-sub{ display:block; padding:.4rem .6rem; font-size:.78rem; color:var(--ink); border-radius:.45rem; white-space:nowrap; }
+.nav-sub:hover{ background:rgba(212,175,55,.12); color:var(--gold); }
+@media (hover:hover) and (min-width:1024px){ .nav-group:hover > .nav-drop{ display:block; } }
+.nav-group.open > .nav-drop{ display:block; }
+
+/* hamburger + phone panel */
+#navToggle{ width:2rem; height:2rem; border-radius:.6rem; font-size:1rem; }
+#mobileNav{ display:none; max-height:70vh; overflow-y:auto; margin:.35rem auto 0; max-width:72rem; padding:.4rem;
+  background:var(--navy-card, #141c30); border:1px solid rgba(212,175,55,.35); border-radius:1rem; }
+#mobileNav.open{ display:block; }
+@media (min-width:1024px){ #mobileNav{ display:none !important; } }
+#mobileNav .nav-top{ display:flex; width:100%; justify-content:space-between; padding:.5rem .6rem; font-size:.85rem; }
+#mobileNav .nav-group{ position:static; }
+#mobileNav .nav-drop{ position:static; min-width:0; margin:0 0 .2rem; padding:.1rem .4rem .3rem; border:0; box-shadow:none; background:rgba(255,255,255,.03); }
+#mobileNav .nav-sub{ padding:.4rem .6rem; font-size:.8rem; }
+
+
+/* menu button: always a clear labelled button "☰ Menu" (shown below 1024px) */
+#navToggle{ width:auto !important; height:2.1rem; padding:0 .9rem; display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  font-size:.85rem; font-weight:700; border-radius:.7rem; background:rgba(212,175,55,.15) !important; border:1px solid var(--gold) !important; color:var(--gold-bright) !important; }
+#navToggle .nav-burger{ font-size:1.1rem; line-height:1; }
+
+/* PHONES (index + all portals): title box on top, a second row below it with Menu / A+ A A- / Language */
+@media (max-width:640px){
+  header.sticky, #siteHeader{ padding:.3rem .5rem !important; }
+  header .header-nav-pill{ display:flex !important; flex-wrap:wrap !important; gap:.4rem !important; padding:.45rem .6rem !important; border-radius:1.1rem !important; }
+  header .header-nav-pill > :first-child{ flex:1 1 100% !important; min-width:0; overflow:hidden; }
+  header .header-nav-pill > div:last-child{ flex:1 1 100% !important; display:flex !important; align-items:center; gap:.4rem !important; padding-top:.4rem; border-top:1px solid rgba(255,255,255,.12); }
+  header #navToggle{ flex:1 1 auto; }
+  header .header-nav-pill > div:last-child > div.lang-pill{ flex:0 0 auto; padding:.1rem .3rem !important; }
+  header .header-nav-pill > div:last-child button:not(#navToggle){ width:1.5rem !important; height:1.5rem !important; font-size:.7rem !important; }
+  header #langSelect{ flex:0 0 6.3rem !important; width:6.3rem !important; max-width:6.3rem !important; font-size:.7rem !important; padding-top:.35rem !important; padding-bottom:.35rem !important; text-overflow:ellipsis; }
+  header .header-logo-container{ transform:scale(.75); margin:-.35rem -.2rem -.35rem -.35rem; }
+  header .header-nav-pill > a img{ width:1.8rem; height:1.8rem; }
+  header .header-nav-pill > a span, header .header-nav-pill > div:first-child span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}

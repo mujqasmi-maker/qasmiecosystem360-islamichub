@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QASMI ECOSYSTEM 360 &amp; ISLAMIC HUB</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/vendor/adhan.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="circuit-bg">
+
+<div class="brand-watermark">
+  <div class="w-full h-full rounded-full border-2 border-[var(--gold)]/20 p-2 flex items-center justify-center">
+    <img src="logo.png" alt="Qasmi Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23D4AF37\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'none\' stroke=\'%23D4AF37\' stroke-width=\'4\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'22\' font-weight=\'bold\'>QASMI</text></svg>';">
+  </div>
+</div>
+
+<!-- DEVOTIONAL STRIP (Arabic — invariant across languages) -->
+<div class="devotional-strip relative z-20">
+  <div class="max-w-6xl mx-auto flex items-center justify-center flex-wrap gap-2 sm:gap-4 text-center">
+    <div class="islamic-card-box flex-1 min-w-[220px]"><p class="gold-grad text-base sm:text-xl font-bold m-0">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p></div>
+    <div class="islamic-card-box flex-1 min-w-[220px]"><p class="gold-grad text-base sm:text-xl font-bold m-0">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div>
+    <div class="islamic-card-box flex-1 min-w-[260px]"><p class="gold-grad text-base sm:text-xl font-bold m-0">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ</p></div>
+  </div>
+</div>
+
+<!-- CLOCK & HIJRI BAR -->
+<div class="circuit-bar-container relative z-20 w-full px-2 sm:px-6 py-4 border-b border-[var(--gold)]/30">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between relative gap-3 sm:gap-0">
+    <div class="order-2 sm:order-1 w-full sm:flex-1 circuit-track flex flex-row items-center justify-evenly h-12 sm:h-14 rounded-full px-2 sm:px-3 text-center border-r-4 border-r-[var(--gold)] gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-sm font-bold text-[var(--gold-bright)] min-w-0"><span>🌙</span><span id="valHijri" class="truncate">7 Safar 1448 AH</span></div>
+      <div class="h-6 w-[1px] bg-[var(--gold)]/30 shrink-0"></div>
+      <div class="text-[10px] sm:text-sm text-[var(--ink)] font-semibold truncate" id="rightTrackGregorian">--</div>
+    </div>
+    <div class="order-1 sm:order-2 circuit-wire-bridge hidden sm:block w-4 sm:w-10 shrink-0"></div>
+    <div class="order-1 sm:order-2 center-clock-ring shrink-0 relative flex items-center justify-center sm:my-[-10px]">
+      <div class="clock-inner-face text-center">
+        <div id="liveClockDisplay" class="font-mono font-extrabold text-sm sm:text-lg text-[var(--gold-bright)] tracking-wider">00:00:00</div>
+        <div id="liveTimeZoneDisplay" class="text-[8px] sm:text-[10px] text-[var(--emerald)] font-bold tracking-widest mt-0.5 uppercase">UTC+04</div>
+      </div>
+    </div>
+    <div class="order-2 sm:order-2 circuit-wire-bridge hidden sm:block w-4 sm:w-10 shrink-0"></div>
+    <div class="order-3 w-full sm:flex-1 circuit-track flex flex-row items-center justify-evenly h-12 sm:h-14 rounded-full px-2 sm:px-3 text-center border-l-4 border-l-[var(--emerald)] gap-1.5 sm:gap-2">
+      <div class="text-[10px] sm:text-sm font-bold text-[var(--emerald)] flex items-center gap-1 sm:gap-1.5 min-w-0"><i class="fa-solid fa-sun text-[var(--gold)] text-xs"></i><span data-i18n="iftar">Iftar</span>: <span class="text-white font-mono" id="valIftar">--:--</span></div>
+      <div class="h-6 w-[1px] bg-[var(--emerald)]/30 shrink-0"></div>
+      <div class="text-[10px] sm:text-sm text-[var(--ink-dim)] flex items-center gap-1 sm:gap-1.5 min-w-0"><i class="fa-solid fa-moon text-xs text-indigo-300"></i><span data-i18n="suhoor">Suhoor</span>: <span class="text-white font-mono" id="valSuhoor">--:--</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-40 py-3 px-4 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto header-nav-pill flex items-center justify-between gap-3 flex-wrap">
+    <div class="flex items-center gap-3 shrink-0">
+      <div class="header-logo-container"><div class="logo-inner-ring">
+        <img src="logo.png" alt="Qasmi Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23D4AF37\'><circle cx=\'50\' cy=\'50\' r=\'42\' fill=\'none\' stroke=\'%23D4AF37\' stroke-width=\'5\'/><path d=\'M30 65 L50 25 L70 65 L50 50 Z\' fill=\'%23D4AF37\'/></svg>';">
+      </div></div>
+      <div class="flex flex-col">
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-wide gold-text">QASMI ECOSYSTEM 360</span>
+        <span class="text-[10px] sm:text-xs text-[var(--emerald)] font-bold tracking-wider" data-i18n="brand_sub">&amp; ISLAMIC HUB</span>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-4 text-xs lg:text-sm text-[var(--ink-dim)]">
+      <a href="#prayer-section" class="hover:text-[var(--gold)] transition" data-i18n="nav_prayer">Prayer Times</a>
+      <a href="#audio-hub" class="hover:text-[var(--gold)] text-amber-300 font-bold transition" data-i18n="nav_audio">Audio Hub</a>
+      <a href="#modules" class="hover:text-[var(--gold)] text-[var(--gold)] font-bold transition" data-i18n="nav_modules">Islamic Sciences</a>
+      <a href="#calculators" class="hover:text-[var(--gold)] text-amber-300 font-bold transition" data-i18n="nav_calc">Shariah Calculators</a>
+      <a href="#ai-assistant" class="hover:text-[var(--gold)] text-emerald-400 font-bold transition" data-i18n="nav_ai">AI Assistant</a>
+      <a href="#founder-section" class="hover:text-[var(--gold)] transition" data-i18n="nav_founder">Founder</a>
+      <a href="supporter-portal.html" class="hover:text-[var(--gold)] text-[var(--gold)] font-bold transition"><i class="fa-solid fa-heart"></i> سپورٹر</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center lang-pill rounded-full px-2 py-1">
+        <button onclick="resizeFont(1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A+</button>
+        <button onclick="resizeFont(0)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)] border-x border-white/10 px-1">A</button>
+        <button onclick="resizeFont(-1)" class="w-6 h-6 text-xs font-bold hover:text-[var(--gold)]">A-</button>
+      </div>
+      <select id="langSelect" onchange="setLanguage(this.value)" class="lang-pill text-xs rounded-full py-1.5 px-2 outline-none cursor-pointer font-bold max-w-[140px]">
+        <optgroup label="Core">
+          <option value="en">EN · English</option>
+          <option value="ur">اردو · Urdu</option>
+          <option value="ar">عربي · Arabic</option>
+          <option value="bn">বাংলা · Bengali</option>
+          <option value="hi">हिंदी · Hindi</option>
+          <option value="pa">پنجابی · Punjabi</option>
+          <option value="ps">پښتو · Pashto</option>
+          <option value="fa">فارسی · Persian</option>
+          <option value="tr">Türkçe · Turkish</option>
+          <option value="id">Indonesia</option>
+        </optgroup>
+        <optgroup label="More">
+          <option value="ms">Melayu · Malay</option>
+          <option value="fr">Français</option>
+          <option value="sw">Kiswahili</option>
+          <option value="ha">Hausa</option>
+          <option value="so">Soomaali</option>
+          <option value="sd">سنڌي · Sindhi</option>
+          <option value="ml">മലയാളം · Malayalam</option>
+          <option value="ta">தமிழ் · Tamil</option>
+          <option value="zh">中文 · Chinese</option>
+          <option value="bs">Bosanski</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-7xl mx-auto px-5 pt-8 pb-10 grid lg:grid-cols-12 gap-8 items-center relative z-10">
+  <div class="lg:col-span-7 fade-up">
+    <div class="mb-3">
+      <h3 class="calligraphy-text text-3xl sm:text-4xl gold-grad leading-normal tracking-wide" data-i18n="hero_titlesub">Qasmi Ecosystem 360 &amp; Islamic Hub</h3>
+      <div class="w-32 h-0.5 bg-gradient-to-r from-[var(--gold)] to-transparent mt-1"></div>
+    </div>
+    <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl gold-text mb-3">QASMI ECOSYSTEM 360</h1>
+    <p class="text-sm sm:text-base text-[var(--emerald)] mb-4 font-bold" data-i18n="hero_tagline">Central digital portal, Islamic sciences, Shariah calculators &amp; AI assistant</p>
+    <p class="text-[var(--ink-dim)] text-xs sm:text-sm mb-6 leading-relaxed" data-i18n="hero_desc">This portal is a central hub for authentic rulings of the Four Schools of Fiqh, dedicated topic portals, smart Zakat/Inheritance calculators, and future security apps.</p>
+  </div>
+  <div class="lg:col-span-5 fade-up flex flex-col items-center justify-center">
+    <div class="animated-hero-logo mb-4">
+      <div class="outer-ring"></div><div class="inner-ring"></div>
+      <div class="logo-center"><img src="logo.png" alt="Qasmi Official Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23D4AF37\'><circle cx=\'50\' cy=\'50\' r=\'42\' fill=\'none\' stroke=\'%23D4AF37\' stroke-width=\'5\'/><path d=\'M30 65 L50 25 L70 65 L50 50 Z\' fill=\'%23D4AF37\'/></svg>';"></div>
+    </div>
+    <div class="card-box p-4 w-full text-center border-t-2 border-t-[var(--gold)]">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[10px] font-bold text-[var(--gold)] uppercase tracking-wider" data-i18n="daily_title"><i class="fa-solid fa-book-quran"></i> Daily Wisdom</span>
+        <button onclick="loadNewWisdom()" class="text-[10px] bg-[var(--gold)]/10 text-[var(--gold)] border border-[var(--gold)]/30 px-2 py-0.5 rounded hover:bg-[var(--gold)] hover:text-[#0F172A]" data-i18n="btn_refresh">Refresh</button>
+      </div>
+      <p class="arabic-text text-base gold-text mb-1" id="wisdomArabic">"فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ"</p>
+      <p class="text-xs text-[var(--ink-dim)]" id="wisdomTranslation">Which of the favors of your Lord will you deny? (Surah Ar-Rahman)</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRAYER TIMES -->
+<section id="prayer-section" class="max-w-7xl mx-auto px-5 py-8 relative z-10 border-t border-white/10">
+  <div class="card-box p-6 sm:p-8 fade-up">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 border-b border-white/10 pb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold gold-text mb-1" data-i18n="prayer_heading">Official Prayer Times &amp; Schedule</h2>
+        <p class="text-xs text-[var(--ink-dim)]" data-i18n="prayer_sub">Select your city to view accurate prayer timings</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <button onclick="useMyLocation()" id="btnUseLocation" class="lang-pill text-xs rounded-lg py-2 px-3 font-bold hover:border-[var(--gold)] flex items-center gap-1.5"><i class="fa-solid fa-location-crosshairs text-[var(--gold)]"></i> <span data-i18n="use_my_location">Use My Location</span></button>
+        <label class="text-xs text-[var(--gold)] font-bold" data-i18n="select_city">Select City:</label>
+        <select id="citySelect" onchange="onCityChange()" class="lang-pill text-xs rounded-lg py-2 px-3 outline-none cursor-pointer font-bold">
+          <optgroup label="UAE">
+            <option value="dubai">Dubai</option>
+            <option value="abudhabi" selected>Abu Dhabi</option>
+            <option value="sharjah">Sharjah</option>
+            <option value="alain">Al Ain</option>
+            <option value="ajman">Ajman</option>
+            <option value="rasalkhaimah">Ras Al Khaimah</option>
+            <option value="fujairah">Fujairah</option>
+            <option value="kalba">Kalba</option>
+            <option value="ummalquwain">Umm Al Quwain</option>
+            <option value="khorfakkan">Khor Fakkan</option>
+            <option value="madinatzayed">Madinat Zayed</option>
+          </optgroup>
+          <optgroup label="Saudi Arabia">
+            <option value="makkah">Makkah</option>
+            <option value="madinah">Madinah</option>
+          </optgroup>
+          <optgroup label="Pakistan">
+            <option value="karachi">Karachi</option>
+            <option value="lahore">Lahore</option>
+            <option value="islamabad">Islamabad</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 text-center">
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="fajr">Fajr</p><p class="text-base font-mono font-bold text-white" id="timeFajr">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="ishraq">Ishraq</p><p class="text-base font-mono font-bold text-white" id="timeIshraq">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="zuhur">Dhuhr</p><p class="text-base font-mono font-bold text-white" id="timeZuhur">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="asr">Asr</p><p class="text-base font-mono font-bold text-white" id="timeAsr">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="maghrib">Maghrib</p><p class="text-base font-mono font-bold text-white" id="timeMaghrib">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/20 rounded-xl p-3"><p class="text-xs text-[var(--ink-dim)] mb-1" data-i18n="isha">Isha</p><p class="text-base font-mono font-bold text-white" id="timeIsha">--:--</p></div>
+      <div class="bg-[var(--navy-soft)] border border-[var(--emerald)]/40 rounded-xl p-3 col-span-2 sm:col-span-1"><p class="text-xs text-[var(--emerald)] mb-1 font-bold" data-i18n="jummah">Jummah</p><p class="text-base font-mono font-bold text-white" id="timeJummah">--:--</p></div>
+    </div>
+    <p class="text-[10px] text-[var(--ink-dim)] mt-4 text-center opacity-70" id="calcMethodNote">Calculated astronomically (Adhan.js) — method auto-selected per region.</p>
+  </div>
+</section>
+
+<!-- AUDIO HUB (real streaming — compact size) -->
+<audio id="quranAudio" preload="metadata"></audio>
+<section id="audio-hub" class="max-w-7xl mx-auto px-5 py-5 relative z-10 border-t border-white/10">
+  <div class="card-box p-3 sm:p-4 fade-up border-2 border-[var(--gold)]/40">
+    <div class="flex items-center justify-between mb-3 border-b border-white/10 pb-2 flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <div class="text-[var(--gold)] text-xl"><i class="fa-solid fa-headphones-simple"></i></div>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold gold-text leading-tight" data-i18n="audio_title">Audio &amp; Voice Hub</h2>
+          <p class="text-[10px] text-[var(--ink-dim)] leading-tight" data-i18n="audio_sub">Recitation by renowned reciters and a personal voice recording tool</p>
+        </div>
+      </div>
+      <span class="bg-[var(--emerald)]/20 text-[var(--emerald)] text-[9px] px-2 py-0.5 rounded-full border border-[var(--emerald)]/50">FULL QURAN · LIVE STREAM</span>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-3">
+      <!-- Recitation Player (primary feature) -->
+      <div class="md:col-span-2 bg-[var(--navy-soft)] p-2.5 rounded-lg border border-white/10 flex flex-col gap-2">
+        <h3 class="text-xs font-bold text-[var(--gold-bright)]"><i class="fa-solid fa-circle-play"></i> <span data-i18n="streaming_reciter">Streaming Reciter</span></h3>
+        <div class="flex flex-col sm:flex-row gap-1.5">
+          <select id="surahSelect" class="flex-1 min-w-0 lang-pill text-xs rounded-lg py-1.5 px-2 outline-none font-bold"></select>
+          <select id="reciterSelect" class="flex-1 min-w-0 lang-pill text-xs rounded-lg py-1.5 px-2 outline-none font-bold">
+            <option value="alafasy">مشاری راشد العفاسی</option>
+            <option value="sudais">عبدالرحمن السدیس</option>
+            <option value="husary">محمود خلیل الحصری</option>
+            <option value="minshawy">محمد صدیق المنشاوی</option>
+            <option value="abdulbasit">عبدالباسط عبدالصمد</option>
+            <option value="hudhaify">علی الحذیفی</option>
+            <option value="mahermuaiqly">ماہر المعیقلی</option>
+            <option value="shuraim">سعود الشریم</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="handlePlayButton()" class="flex-1 bg-[var(--gold)] text-[#0F172A] font-bold text-xs py-1.5 rounded hover:opacity-90 transition"><i class="fa-solid fa-play"></i> <span data-i18n="play_btn">Play</span></button>
+          <button onclick="pauseRecitation()" class="bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 px-2.5 py-1.5 rounded text-xs"><i class="fa-solid fa-pause"></i></button>
+          <button onclick="stopRecitation()" class="bg-red-500/20 text-red-300 border border-red-500/40 px-2.5 py-1.5 rounded text-xs"><i class="fa-solid fa-stop"></i></button>
+        </div>
+        <div id="recitationStatus" class="text-[10px] text-[var(--ink-dim)] text-center" data-i18n="select_hint">Select Surah &amp; Reciter · Press Play</div>
+      </div>
+
+      <!-- Hadith & Naat Multimedia Player (audio + video, universal link-based) -->
+      <div class="bg-[var(--navy-soft)] p-2 rounded-lg border border-white/10 flex flex-col gap-1.5">
+        <h3 class="text-[11px] font-bold text-[var(--gold-bright)]"><i class="fa-solid fa-photo-film"></i> حدیث و نعت پلیئر</h3>
+        <div id="mediaPlayerEmbed" class="w-full aspect-video bg-black/40 rounded flex items-center justify-center text-[9px] text-[var(--ink-dim)] text-center px-2">
+          یوٹیوب یا آڈیو/ویڈیو لنک پیسٹ کریں
+        </div>
+        <input type="text" id="mediaUrlInput" placeholder="YouTube یا mp3/mp4 لنک" class="w-full bg-[var(--navy-card)] text-[10px] text-white p-1.5 rounded border border-white/20 outline-none">
+        <button onclick="loadMediaLink()" class="w-full bg-[var(--gold)] text-[#0F172A] font-bold text-[10px] py-1 rounded hover:opacity-90 transition">لوڈ کریں</button>
+      </div>
+
+      <!-- Voice Recorder (secondary tool) -->
+      <div class="bg-[var(--navy-soft)] p-2 rounded-lg border border-white/10 flex flex-col gap-1.5">
+        <h3 class="text-[11px] font-bold text-[var(--emerald)]"><i class="fa-solid fa-microphone-lines"></i> <span data-i18n="voice_recorder">Voice Recorder</span></h3>
+        <div class="flex items-center gap-1">
+          <button id="recordBtn" onclick="startRecording()" class="flex-1 bg-[var(--emerald)] text-white font-bold text-[10px] py-1 rounded hover:opacity-90 transition"><i class="fa-solid fa-circle-dot text-red-400"></i> <span data-i18n="record_btn">Record</span></button>
+          <button id="stopRecordBtn" onclick="stopRecording()" disabled class="bg-gray-600 text-white px-2 py-1 rounded text-[10px] opacity-50 cursor-not-allowed"><i class="fa-solid fa-square"></i></button>
+        </div>
+        <div id="recordingStatus" class="text-[9px] text-[var(--ink-dim)] text-center leading-tight" data-i18n="press_start_record">Browser-only recording</div>
+        <div id="recordingsListContainer" class="max-h-14 overflow-y-auto space-y-1">
+          <p class="text-[9px] text-[var(--ink-dim)] italic" data-i18n="no_recordings">No recordings yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3 ayah-display-box">
+      <div id="ayahDisplayContainer">
+        <p id="ayahArabicText" class="ayah-text-arabic text-sm sm:text-lg">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p id="ayahNumberDisplay" class="text-[10px] text-[var(--ink-dim)] mt-1">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISLAMIC SCIENCES MODULES -->
+<section id="modules" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="text-center mb-10 fade-up">
+    <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="modules_heading">Islamic Sciences &amp; Authentic Portals</h2>
+    <p class="text-xs sm:text-sm text-[var(--ink-dim)]" data-i18n="modules_sub">Detailed portals according to Hanafi, Shafi, Maliki, and Hanbali Fiqh</p>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-book-open"></i></div><span class="madhab-tag">Quran</span></div><a href="quran-tafseer.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m1_title">Quran &amp; Tafseer Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m1_desc">Authentic Tafseer, Tajweed rules, translations, and contextual exegesis.</p><a href="quran-tafseer.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-scroll"></i></div><span class="madhab-tag">Hadith</span></div><a href="hadith-portal.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m2_title">Hadith Sciences Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m2_desc">Complete collection of Sahih Al-Sittah, authentication, and chain research.</p><a href="hadith-portal.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-hands-praying"></i></div><span class="madhab-tag">4 Imams</span></div><a href="salah-purification.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m3_title">Salah &amp; Purification Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m3_desc">Wudu, Ghusl, timings, sunnah methods, and complete rulings per the 4 Imams.</p><a href="salah-purification.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up border-emerald-500/30"><div class="flex items-center justify-between mb-3"><div class="text-[var(--emerald)] text-3xl"><i class="fa-solid fa-moon"></i></div><span class="madhab-tag">4 Imams</span></div><a href="fasting-itikaf.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m4_title">Fasting &amp; Itikaf Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m4_desc">Fidya, Qada, Kaffarah, Suhoor/Iftar rules, and a complete Itikaf guide.</p><a href="fasting-itikaf.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-kaaba"></i></div><span class="madhab-tag">Manasik</span></div><a href="hajj-umrah.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m5_title">Hajj &amp; Umrah Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m5_desc">Ihram, Tawaf, Wuqoof-e-Arafat, Ziyarah, and a full step-by-step guide.</p><a href="hajj-umrah.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="card-box p-5 fade-up"><div class="flex items-center justify-between mb-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-graduation-cap"></i></div><span class="madhab-tag">Academic</span></div><a href="dars-nizami.html"><h3 class="font-bold text-lg text-white mb-2 hover:text-[var(--gold)] transition" data-i18n="m6_title">Dars-e-Nizami Portal</h3></a><p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="m6_desc">Grammar, Logic, Rhetoric, Usul al-Fiqh, and the traditional syllabus.</p><a href="dars-nizami.html" class="text-xs text-[var(--gold)] font-bold hover:underline">صفحہ کھولیں <i class="fa-solid fa-arrow-left"></i></a></div>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section id="calculators" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="text-center mb-10 fade-up">
+    <span class="coming-soon-badge mb-2 inline-block">MODULE 3 — LIVE LOGIC</span>
+    <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="calc_heading">Shariah Calculators &amp; Automated Tools</h2>
+    <p class="text-xs sm:text-sm text-[var(--ink-dim)]" data-i18n="calc_sub">Accurate, simple calculation system for Zakat and Inheritance</p>
+  </div>
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!-- ZAKAT CALCULATOR (real Nisab-based logic) -->
+    <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative">
+      <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-calculator"></i></div>
+          <div><h3 class="font-bold text-lg text-white" data-i18n="zakat_title">Zakat &amp; Nisab Calculator</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="zakat_sub">Nisab per the 4 Schools of Fiqh</p></div>
+        </div>
+      </div>
+      <p class="text-xs text-[var(--ink-dim)] leading-relaxed mb-4" data-i18n="zakat_desc">Calculate Zakat on Gold, Silver, Cash, and Business Assets.</p>
+
+      <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10 space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_cash">Cash &amp; Bank Balance</label>
+            <input type="number" id="zCash" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_business">Business Assets</label>
+            <input type="number" id="zBusiness" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_gold_g">Gold (grams)</label>
+            <input type="number" id="zGoldGrams" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_gold_price">Gold Price / gram</label>
+            <input type="number" id="zGoldPrice" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_silver_g">Silver (grams)</label>
+            <input type="number" id="zSilverGrams" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+          <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_silver_price">Silver Price / gram</label>
+            <input type="number" id="zSilverPrice" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+        </div>
+        <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="z_debts">Debts Owed (deductible)</label>
+          <input type="number" id="zDebts" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+        <button onclick="calculateZakat()" class="w-full bg-gradient-to-r from-[var(--gold)] to-[#b89328] text-[#0F172A] font-bold text-xs py-2.5 rounded hover:opacity-90 transition" data-i18n="zakat_btn">Calculate Zakat (2.5%)</button>
+        <div id="zakatResult" class="hidden text-center p-2.5 bg-[var(--navy-card)] border border-[var(--emerald)] rounded text-xs font-bold text-[var(--emerald)] leading-relaxed"></div>
+        <p class="text-[9px] text-[var(--ink-dim)] opacity-70 leading-relaxed" data-i18n="z_note">Nisab is calculated using the silver standard (612.36g) — the more precautionary threshold used in common Hanafi practice. Enter today's local gold/silver price per gram for an accurate result.</p>
+      </div>
+    </div>
+
+    <!-- MIRATH / INHERITANCE CALCULATOR (comprehensive Fara'idh engine — validated against 8 classical test cases) -->
+    <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
+      <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-scale-balanced"></i></div>
+          <div><h3 class="font-bold text-lg text-white" data-i18n="mr_title">Inheritance (Mirath) &amp; Shari Shares Calculator</h3><p class="text-[10px] text-[var(--emerald)]" data-i18n="mr_sub">Hanafi fiqh — full rules of Dhawil-Furud, Asabat, Hajb, 'Awl and Radd</p></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10 space-y-4">
+        <div><label class="block text-[10px] text-[var(--gold)] mb-1" data-i18n="mr_estate">Net estate value (after funeral costs, debts and bequest)</label>
+          <input type="number" id="mrEstate" placeholder="0" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]"></div>
+
+        <div id="mrHeirGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+
+        <button onclick="calculateMirathAdvanced()" class="w-full bg-gradient-to-r from-[var(--gold)] to-[#b89328] text-[#0F172A] font-bold text-xs py-2.5 rounded hover:opacity-90 transition">
+          <i class="fa-solid fa-diagram-project"></i> <span data-i18n="mr_btn">Calculate result</span>
+        </button>
+        <div id="mrResult" class="hidden text-xs text-[var(--emerald)] bg-[var(--navy-card)] border border-[var(--emerald)] rounded p-3 leading-loose"></div>
+        <p class="text-[9px] text-[var(--ink-dim)] opacity-70 leading-relaxed" data-i18n="mr_note">This calculator follows the complete rules of Dhawil-Furud, Asabat, Hajb, \'Awl and Radd. Distant agnates are not included yet — consult a qualified scholar.</p>
+      </div>
+    </div>
+
+      <!-- LIVE CURRENCY CONVERTER -->
+      <div class="card-box p-6 fade-up border-2 border-[var(--gold)]/40 relative sm:col-span-2">
+        <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+          <div class="flex items-center gap-3"><div class="text-[var(--gold)] text-3xl"><i class="fa-solid fa-money-bill-transfer"></i></div>
+            <div><h3 class="font-bold text-lg text-white">لائیو کرنسی کنورٹر</h3><p class="text-[10px] text-[var(--emerald)]">روزانہ اپڈیٹ شدہ شرح تبادلہ</p></div>
+          </div>
+        </div>
+        <div class="bg-[var(--navy-soft)] p-4 rounded-xl border border-white/10">
+          <div class="grid sm:grid-cols-5 gap-2 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] text-[var(--gold)] mb-1">رقم</label>
+              <input type="number" id="curAmount" value="1" oninput="convertCurrency()" class="w-full bg-[var(--navy-card)] text-xs text-white p-2.5 rounded border border-white/20 outline-none focus:border-[var(--gold)]">
+            </div>
+            <div>
+              <label class="block text-[10px] text-[var(--gold)] mb-1">از</label>
+              <select id="curFrom" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
+            </div>
+            <div class="text-center pb-2.5">
+              <button onclick="swapCurrency()" class="w-8 h-8 rounded-full lang-pill hover:border-[var(--gold)]"><i class="fa-solid fa-arrows-left-right text-xs"></i></button>
+            </div>
+            <div>
+              <label class="block text-[10px] text-[var(--gold)] mb-1">تک</label>
+              <select id="curTo" onchange="convertCurrency()" class="w-full lang-pill text-xs rounded-lg py-2.5 px-2 outline-none font-bold"></select>
+            </div>
+          </div>
+          <div id="curResult" class="mt-4 text-center p-3 bg-[var(--navy-card)] border border-[var(--gold)]/40 rounded-lg">
+            <span class="text-lg font-bold gold-text" id="curResultText">—</span>
+          </div>
+          <p class="text-[9px] text-[var(--ink-dim)] opacity-70 mt-2 text-center" id="curUpdatedNote">شرحیں لوڈ ہو رہی ہیں...</p>
+        </div>
+      </div>
+    </div>
+
+</section>
+<!-- AI ASSISTANT & SEARCH -->
+<section id="ai-assistant" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="card-box p-6 sm:p-8 fade-up relative overflow-hidden border-2 border-[var(--emerald)]/40">
+    <div class="grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="coming-soon-badge mb-2 inline-block">BYOK — NOW ENCRYPTED</span>
+        <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="ai_title">Qasmi AI Assistant (User API Settings)</h2>
+        <p class="text-xs sm:text-sm text-[var(--ink-dim)] leading-relaxed mb-4" data-i18n="ai_desc">Enter your personal API key — it is encrypted before being stored in your browser.</p>
+        <div class="bg-[var(--navy-soft)] p-3 rounded-lg border border-white/10 space-y-2">
+          <label class="block text-[11px] text-[var(--gold)] font-bold" data-i18n="api_key_label">Save your API key (encrypted, browser-only):</label>
+          <div class="flex gap-2">
+            <input type="password" id="userApiKey" data-i18n-placeholder="api_key_placeholder" placeholder="sk-..." class="w-full bg-[var(--navy-card)] text-xs text-white p-2 rounded border border-white/20 outline-none">
+            <button onclick="saveUserApiKey()" class="bg-[var(--emerald)] text-white text-xs px-3 rounded font-bold shrink-0" data-i18n="api_key_save">Save</button>
+          </div>
+          <p class="text-[10px] text-[var(--ink-dim)] opacity-80">🔒 AES-GCM encrypted via Web Crypto API before being written to localStorage — never sent to any server.</p>
+        </div>
+      </div>
+      <div>
+        <span class="coming-soon-badge mb-2 inline-block bg-[var(--gold)] text-[#0F172A]" data-i18n="search_badge">PLACEHOLDER — MODULE 3</span>
+        <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2" data-i18n="search_title">Faster QA &amp; Universal Search</h2>
+        <p class="text-xs sm:text-sm text-[var(--ink-dim)] leading-relaxed mb-4" data-i18n="search_desc">Search any word, verse, or hadith across this site instantly.</p>
+        <div class="bg-[var(--navy-soft)] border border-[var(--gold)]/40 rounded-xl p-4 shadow-inner">
+          <label class="block text-xs font-bold text-[var(--gold-bright)] mb-2" data-i18n="search_label"><i class="fa-solid fa-magnifying-glass"></i> Faster QA Search:</label>
+          <div class="flex gap-2">
+            <input type="text" id="fasterSearchInput" oninput="performFasterSearch()" data-i18n-placeholder="search_placeholder" placeholder="Search a word, verse or hadith..." class="w-full bg-[var(--navy-card)] text-xs text-white p-3 rounded-lg border border-white/10 outline-none focus:border-[var(--gold)]">
+            <button onclick="performFasterSearch()" class="bg-gradient-to-r from-[var(--gold)] to-[#b89328] text-[#0F172A] font-bold text-xs px-5 rounded-lg shrink-0 hover:opacity-90" data-i18n="search_btn">Search</button>
+          </div>
+          <div id="searchQuickResult" class="hidden mt-2 space-y-1"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REAL AI Q&A (Module 4) -->
+    <div class="mt-6 pt-6 border-t border-white/10">
+      <h3 class="text-sm font-bold text-[var(--gold-bright)] mb-2" data-i18n="ai_ask_heading"><i class="fa-solid fa-comments"></i> Ask the AI Assistant</h3>
+      <div id="aiChatHistory" class="max-h-56 overflow-y-auto space-y-2 mb-3 pr-1"></div>
+      <div class="flex gap-2">
+        <input type="text" id="aiQuestionInput" data-i18n-placeholder="ai_ask_placeholder" placeholder="Type your question..." class="w-full bg-[var(--navy-card)] text-xs text-white p-3 rounded-lg border border-white/10 outline-none focus:border-[var(--gold)]" onkeydown="if(event.key==='Enter') askAI();">
+        <button onclick="askAI()" id="aiAskBtn" class="bg-gradient-to-r from-[var(--emerald)] to-[#0d8a6c] text-white font-bold text-xs px-5 rounded-lg shrink-0 hover:opacity-90" data-i18n="ai_ask_btn">Ask</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder-section" class="max-w-7xl mx-auto px-5 py-10 relative z-10 border-t border-white/10">
+  <div class="card-box p-6 sm:p-8 fade-up border-emerald-500/30">
+    <div class="flex flex-col md:flex-row items-center gap-6">
+      <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-[var(--gold)] p-1 shrink-0 bg-[var(--navy-soft)] flex items-center justify-center">
+        <div class="w-full h-full rounded-full bg-[var(--navy-card)] flex items-center justify-center text-[var(--gold)] text-4xl"><i class="fa-solid fa-user-tie"></i></div>
+      </div>
+      <div class="text-center md:text-right flex-1">
+        <span class="text-xs font-bold text-[var(--emerald)] tracking-widest uppercase" data-i18n="founder_badge">Founder &amp; Patron-in-Chief</span>
+        <h3 class="text-xl sm:text-2xl font-bold gold-text mt-1 mb-2" data-i18n="founder_name">محمد مصلح الدین القاسمی</h3>
+        <p class="text-xs sm:text-sm text-[var(--ink-dim)] leading-relaxed mb-3" data-i18n="founder_desc">جدید ٹیکنالوجی اور اسلامی اقدار کے حسین امتزاج سے بننے والے اس فکری پلیٹ فارم کے بانی محمد مصلح الدین القاسمی ہیں۔ آپ مادرِ علمی دارالعلوم دیوبند سے علومِ اسلامی کے ایک ادنیٰ طالب علم کی حیثیت سے خوشہ چینی کے بعد زندگی کے مختلف تجربات سے گزر کر اس مقام تک پہنچے۔ موجودہ دور میں متحدہ عرب امارات میں امامت کے فرائض انجام دیتے ہوئے، آپ نے امتِ مسلمہ کی ڈیجیٹل ضرورتوں کو پورا کرنے کا بیڑا اٹھایا ہے — "Privacy-First" اصول پر مبنی، روایتی علومِ اسلامیہ کو جدید ٹیکنالوجی سے ہم آہنگ کرنے والا محفوظ ڈیجیٹل پلیٹ فارم۔ بحیثیت انسان خطا کا امکان ہمیشہ موجود ہے؛ آپ کی مؤدبانہ التماس ہے کہ اصلاحی مشورے ہی اس پراجیکٹ کا اصل سرمایہ ہیں۔</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-[#0A0F1D] py-8 text-center text-xs text-[var(--ink-dim)] relative z-10">
+  <p data-i18n="footer_rights">© 2026 QASMI ECOSYSTEM 360 &amp; ISLAMIC HUB — All Rights Reserved</p>
+</footer>
+
+
+
+<!-- FLOATING STICKY AUDIO PLAYER (follows the user everywhere on the page) -->
+<div id="floatingAudioWidget" class="floating-audio">
+  <div class="floating-audio-panel" id="floatingAudioPanel">
+    <div class="text-[10px] text-[var(--gold-bright)] font-bold mb-1 truncate max-w-[140px]" id="floatingAudioLabel" data-i18n="stopped_status">Not playing</div>
+    <div class="flex items-center gap-1.5">
+      <button onclick="toggleFloatingAudio()" id="floatingPlayPauseBtn" class="w-8 h-8 rounded-full bg-[var(--gold)] text-[#0F172A] flex items-center justify-center"><i class="fa-solid fa-play text-xs"></i></button>
+      <button onclick="toggleFloatingAudio(false)" class="w-8 h-8 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 flex items-center justify-center"><i class="fa-solid fa-stop text-xs"></i></button>
+    </div>
+  </div>
+  <button onclick="toggleFloatingPanel()" id="floatingAudioToggle" class="floating-audio-fab">
+    <i class="fa-solid fa-headphones-simple"></i>
+  </button>
+</div>
+
+<!-- ===== JS MODULES (order matters: core.js must stay last) ===== -->
+<script src="assets/js/lang.js"></script>
+<script src="assets/js/lang-mirath.js"></script>
+<script src="assets/js/calculators.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/prayer-times.js"></script>
+<script src="assets/js/media-player.js"></script>
+<script src="assets/js/quran-audio.js"></script>
+<script src="assets/js/recorder.js"></script>
+<script src="assets/js/core.js"></script>
+</body>
+</html>

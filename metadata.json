@@ -1,0 +1,6 @@
+{
+  "name": "Qasmi Ecosystem 360 & Islamic Hub",
+  "description": "جامع اسلامی علمی پورٹل — آف لائن حفظِ قرآن مصحف (15 سطری مدنی و برصغیر نسخہ)، مستند تفاسیر، تلاوت و حفظ لوپ اور علمی رہنمائی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

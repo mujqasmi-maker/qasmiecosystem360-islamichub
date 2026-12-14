@@ -1,0 +1,515 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --q-navy: #0F172A;
+  --q-navy-card: #1B2B4B;
+  --q-navy-soft: #16213A;
+  --q-gold: #D4AF37;
+  --q-gold-bright: #F1D375;
+  --q-emerald: #12A883;
+}
+
+/* Three curated reading environments */
+.theme-night {
+  --canvas: #0F172A;
+  --surface: #1B2B4B;
+  --surface-alt: #16213A;
+  --ink: #F8FAFC;
+  --ink-muted: #AEB9CE;
+  --accent: #D4AF37;
+  --accent-bright: #F1D375;
+  --accent-soft: rgba(212, 175, 55, 0.14);
+  --emerald-ink: #12A883;
+  --hairline: rgba(212, 175, 55, 0.25);
+  --mushaf-bg: #0D1425;
+  --mushaf-border: rgba(212, 175, 55, 0.38);
+  --mushaf-text: #F8F4E8;
+  --ayah-highlight: rgba(212, 175, 55, 0.14);
+}
+
+.theme-parchment {
+  --canvas: #F5EFE2;
+  --surface: #FAF6EC;
+  --surface-alt: #EFE6D4;
+  --ink: #1C1917;
+  --ink-muted: #57534E;
+  --accent: #8B6914;
+  --accent-bright: #B48A1E;
+  --accent-soft: rgba(139, 105, 20, 0.1);
+  --emerald-ink: #0F766E;
+  --hairline: rgba(120, 95, 40, 0.22);
+  --mushaf-bg: #FBF8F0;
+  --mushaf-border: rgba(139, 105, 20, 0.35);
+  --mushaf-text: #181411;
+  --ayah-highlight: rgba(18, 168, 131, 0.1);
+}
+
+.theme-paper {
+  --canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --accent: #0F766E;
+  --accent-bright: #14B8A6;
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --emerald-ink: #047857;
+  --hairline: rgba(15, 23, 42, 0.12);
+  --mushaf-bg: #FFFFFF;
+  --mushaf-border: rgba(15, 23, 42, 0.16);
+  --mushaf-text: #0F172A;
+  --ayah-highlight: rgba(15, 118, 110, 0.08);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas, #0F172A);
+  color: var(--ink, #F8FAFC);
+  font-family: 'Poppins', 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="ur"] body,
+html[lang="pa"] body {
+  font-family: var(--font-urdu-app, 'Noto Nastaliq Urdu'), 'Poppins', system-ui, sans-serif;
+  line-height: 1.95;
+}
+html[lang="ar"] body,
+html[lang="fa"] body,
+html[lang="ps"] body,
+html[lang="sd"] body {
+  font-family: var(--font-arabic-script, 'Noto Naskh Arabic'), 'Amiri', 'Poppins', sans-serif;
+}
+html[lang="bn"] body {
+  font-family: 'Noto Sans Bengali', 'Poppins', sans-serif;
+}
+html[lang="hi"] body {
+  font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+}
+html[lang="ta"] body {
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+html[lang="ml"] body {
+  font-family: 'Noto Sans Malayalam', 'Poppins', sans-serif;
+}
+html[lang="zh"] body {
+  font-family: 'Noto Sans SC', 'Poppins', sans-serif;
+}
+
+.font-display {
+  font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+}
+.font-ui {
+  font-family: 'Poppins', 'Plus Jakarta Sans', var(--font-urdu-app, 'Noto Nastaliq Urdu'), system-ui, sans-serif;
+}
+.font-urdu {
+  font-family: var(--font-urdu-app, 'Noto Nastaliq Urdu', 'Amiri', serif);
+  line-height: 2.1;
+}
+.font-bangla {
+  font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.85;
+}
+.font-uthmani,
+.arabic-text {
+  font-family: var(--font-arabic-script, 'Amiri Quran', 'Scheherazade New', 'Amiri', serif);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+.font-indopak {
+  font-family: var(--font-arabic-script, 'Scheherazade New', 'Amiri Quran', 'Amiri', serif);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+.calligraphy-text {
+  font-family: 'Aref Ruqaa', 'Amiri', serif;
+}
+.font-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Original Circuit Background */
+.circuit-bg {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(18, 168, 131, 0.07) 0%, transparent 45%);
+}
+
+/* Gold gradient & Devotional Strip */
+.gold-text {
+  color: var(--accent, #D4AF37);
+}
+.gold-grad {
+  background: linear-gradient(120deg, #F1D375 0%, #D4AF37 45%, #9C7A22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.theme-parchment .gold-grad,
+.theme-paper .gold-grad {
+  background: none;
+  color: var(--accent);
+}
+
+.devotional-strip {
+  background: linear-gradient(90deg, #0A0F1D, #16213A, #0A0F1D);
+  border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+  padding: 10px 15px;
+  width: 100%;
+}
+.theme-parchment .devotional-strip,
+.theme-paper .devotional-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.islamic-card-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: inset 0 0 8px rgba(212, 175, 55, 0.15), 0 0 10px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: 'Amiri', serif;
+}
+.theme-parchment .islamic-card-box,
+.theme-paper .islamic-card-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+
+/* Cosmic Clock + Hijri Track Strip */
+.circuit-bar-container {
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95), rgba(10, 15, 29, 0.99));
+}
+.theme-parchment .circuit-bar-container,
+.theme-paper .circuit-bar-container {
+  background: var(--canvas);
+}
+
+.center-clock-ring {
+  width: clamp(86px, 22vw, 124px);
+  height: clamp(86px, 22vw, 124px);
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #D4AF37 0%, #12A883 50%, #D4AF37 100%);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+  z-index: 10;
+}
+
+.clock-inner-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0A0F1D;
+  border: 3px solid #1B2B4B;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.theme-parchment .clock-inner-face,
+.theme-paper .clock-inner-face {
+  background: var(--surface);
+  border-color: var(--hairline);
+}
+
+.circuit-track {
+  background: linear-gradient(90deg, rgba(10, 15, 29, 0.92), rgba(22, 33, 58, 0.95));
+  border: 2px solid rgba(212, 175, 55, 0.6);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 10px rgba(212, 175, 55, 0.2);
+}
+.theme-parchment .circuit-track,
+.theme-paper .circuit-track {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+}
+
+.circuit-wire-bridge {
+  height: 6px;
+  background: linear-gradient(90deg, #D4AF37, #12A883, #D4AF37);
+  box-shadow: 0 0 8px #F1D375;
+  z-index: 5;
+}
+
+/* Floating Golden Pill Header & Dropdown Nav */
+.header-nav-pill {
+  background: rgba(15, 23, 42, 0.95);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 10px rgba(0, 0, 0, 0.5);
+  border-radius: 50px;
+  padding: 8px 20px;
+}
+.theme-parchment .header-nav-pill,
+.theme-paper .header-nav-pill {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.header-logo-container {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #D4AF37 0%, #12A883 50%, #D4AF37 100%);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-inner-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1B2B4B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lang-pill {
+  background: var(--surface-alt, #16213A);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--ink);
+}
+
+/* Card Box + Animated Hero Orbital Rings */
+.card-box {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-alt) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 14px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+.card-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+.madhab-tag {
+  background: rgba(18, 168, 131, 0.15);
+  border: 1px solid rgba(18, 168, 131, 0.4);
+  color: var(--emerald-ink);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.animated-hero-logo {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.animated-hero-logo .outer-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px dashed #D4AF37;
+  will-change: transform;
+  transform: translateZ(0);
+  animation: qasmi-spin 20s linear infinite;
+}
+.animated-hero-logo .inner-ring {
+  position: absolute;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  border: 2px solid #12A883;
+  will-change: transform;
+  transform: translateZ(0);
+  animation: qasmi-spin-reverse 15s linear infinite;
+}
+.animated-hero-logo .logo-center {
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: #1B2B4B;
+  border: 2px solid #F1D375;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+@keyframes qasmi-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes qasmi-spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-hero-logo .outer-ring,
+  .animated-hero-logo .inner-ring {
+    animation: none;
+  }
+}
+
+/* Desktop Dropdown Navigation (nav.css design) */
+.nav-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.42rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-radius: 0.5rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-top:hover,
+.nav-top.is-active,
+.nav-group:hover > .nav-top {
+  color: var(--accent);
+  background: rgba(212, 175, 55, 0.08);
+}
+.nav-group {
+  position: relative;
+}
+.nav-drop {
+  display: none;
+  position: absolute;
+  inset-inline-start: 0;
+  top: 100%;
+  min-width: 13.5rem;
+  padding: 0.35rem;
+  z-index: 60;
+  background: var(--surface);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .nav-group:not(.suppressed):hover > .nav-drop {
+    display: block;
+  }
+}
+.nav-group.open > .nav-drop {
+  display: block;
+}
+.nav-sub {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 0.42rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--ink);
+  border-radius: 0.45rem;
+  white-space: nowrap;
+}
+.nav-sub:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--accent);
+}
+
+/* Mobile-only compact rules (keeps top area lean on small phones while preserving desktop/tablet view) */
+@media (max-width: 640px) {
+  .devotional-strip {
+    padding: 0.28rem 0.45rem;
+  }
+  .devotional-strip .islamic-card-box {
+    padding: 0.15rem 0.5rem;
+    min-width: 0;
+  }
+  .devotional-strip .islamic-card-box p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+  .circuit-bar-container {
+    padding: 0.35rem 0.5rem;
+  }
+  .circuit-bar-container .circuit-track {
+    height: 2rem;
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+  }
+  .header-nav-pill {
+    border-radius: 1rem;
+    padding: 0.4rem 0.65rem;
+  }
+  .header-logo-container {
+    width: 34px;
+    height: 34px;
+  }
+  .center-clock-ring {
+    width: 68px;
+    height: 68px;
+    padding: 3px;
+    margin: -0.25rem 0;
+  }
+  .center-clock-ring .clock-inner-face {
+    border-width: 2px;
+  }
+  .animated-hero-logo {
+    width: 170px;
+    height: 170px;
+  }
+}
+
+/* Hifz Mushaf Page Frame */
+.mushaf-frame {
+  background: var(--mushaf-bg);
+  border: 1px solid var(--mushaf-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+}
+.mushaf-inner-border {
+  border: 1px solid var(--mushaf-border);
+}
+
+/* Hifz blur mask for self-testing */
+.hifz-masked {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.hifz-masked:hover,
+.hifz-revealed {
+  filter: blur(0px);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .mushaf-frame {
+    box-shadow: none !important;
+    border: 1px solid #999 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
